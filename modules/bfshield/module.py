@@ -224,7 +224,9 @@ def attempt_login(ip, username, password):
                     cfg["max_delay"])
         with conn:
             if fails >= cfg["max_fails"]:
-                until = now + cfg["lockout_seconds"]
+                # The lockout clock starts when this (delayed)
+                # response goes out, not when the attempt arrived.
+                until = now + delay + cfg["lockout_seconds"]
                 for key in keys:
                     _counter_save(conn, key, 0, until)
                 triggered = True
