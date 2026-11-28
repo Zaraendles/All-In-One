@@ -24,7 +24,7 @@ python app.py
 
 ## এখন যা আছে
 
-**মোট ২১টা tool** — সর্বশেষ নতুন: Number Info Lookup। v3-তে নতুন: Canary Files, Evil Twin Spotter, Breach DNA Lab, Cyber Escape Room, Anomaly Brain, Home Security Score।
+**মোট ২৩টা tool** — সর্বশেষ নতুন: Quick Tiles আর Sentinel Self Audit। আগের batch-এ: Number Info Lookup। v3-তে নতুন: Canary Files, Evil Twin Spotter, Breach DNA Lab, Cyber Escape Room, Anomaly Brain, Home Security Score।
 
 | Module | কাজ |
 |---|---|
@@ -48,6 +48,8 @@ python app.py
 | 🧠 **Anomaly Brain** (:8917) | Device Diary + Honeypot-এর data থেকে তোমার network-এর ছন্দ শেখে — কোন device কখন আসে, কোন port-এ knock হয়। ছন্দের বাইরে কিছু হলেই (রাত 3টায় নতুন device, হঠাৎ login burst) flag করে। Data কম থাকলে পরিষ্কার DEMO dataset দিয়ে test করা যায়। |
 | 🛡️ **Home Security Score** (:8918) | এক button-এ পুরো audit — honeypot চালু আছে তো, file baseline হালনাগাদ তো, password অভ্যাস, device review, canary পাতা আছে তো — সব মিলিয়ে A+ থেকে F grade-এর report card আর প্রতিটা দুর্বলতার fix suggestion। |
 | 📱 **Number Info Lookup** (:8919) | সম্পূর্ণ offline নম্বর বিশ্লেষণ — calling code থেকে দেশ (~50টা), BD prefix থেকে আসল operator (GP/Robi/Banglalink/Airtel/Teletalk, বন্ধ Citycell-সহ), mobile/landline pattern, validity + কারণ, E.164/international/national format। কোনো API call নেই; history-তে শুধু masked নম্বর (017****321) সেভ হয়। সৎ সীমাবদ্ধতা panel-এ MNP সতর্কতা আর caller-ID spoofing-এর শিক্ষা। |
+| 🧩 **Quick Tiles** (:8920) | এক ট্যাপের utility tile board — coin flip, dice roller, random picker, SQLite-তে persisted counter, stopwatch ও countdown timer, unit converter (length/weight/temperature/data), quick note, আর অন্য module-এ এক ট্যাপের action tile: Home Security Score চালানো, honeypot log-এর হিসাব, canary file পাতা, device scan। |
+| 🛡️ **Sentinel Self Audit** (:8921) | নিজের network-এর staged audit — Stage 1 discovery (Device Diary থেকে) → Stage 2 port scan (Door Knocker-এর port তালিকা) → Stage 3 banner পড়ে service ID → Stage 4 safe config check (Telnet/FTP খোলা, LAN-এ database, নিজের honeypot-কে ফাঁদ হিসেবে চেনা) → Stage 5 একটাই report: severity, মানে কী, fix কী। শুধু localhost/LAN (10/8, 172.16/12, 192.168/16) — public IP দিলে tool নিজেই refuse করে। কোনো exploit, brute force বা login attempt নেই; শুধু connect করে banner পড়ে। |
 | ℹ️ **System Info** | ফোন/Python-এর তথ্য দেখায়। এটা module system-এর প্রমাণ — ফোল্ডারটা রাখলেই dashboard-এ এসে গেছে। |
 
 ## নতুন tool যোগ করা (module system)
